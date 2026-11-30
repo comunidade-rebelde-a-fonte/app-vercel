@@ -1,0 +1,22 @@
+---
+import { lessons, currentLesson } from '../data/lessons';
+import { lessonUrl } from '../lib/paths';
+import Icon from './Icon.astro';
+interface Props { activeSlug: string; }
+const { activeSlug } = Astro.props;
+const otherLessons = lessons.filter(lesson => lesson.slug !== activeSlug);
+---
+<section class="lesson-archive wrap section" id="aulas-anteriores" aria-labelledby="archive-heading">
+  <div class="section-heading">
+    <div><p class="eyebrow">O APRENDIZADO CONTINUA</p><h2 id="archive-heading">OUTRAS QUARTAS.<br /><span>MAIS PARA EXPLORAR.</span></h2></div>
+    <p>Cada encontro tem seu lugar.<br /> Revisite as aulas e encontre<br /> os materiais de cada edição.</p>
+  </div>
+  <div class="archive-list">
+    {otherLessons.map(lesson => <article class="archive-card">
+      <div class="archive-date"><Icon name="calendar" /><time datetime={lesson.isoDate}>{lesson.date}</time><span>{lesson.slug === currentLesson.slug ? 'Edição atual' : 'Aula anterior'}</span></div>
+      <h3><a href={lessonUrl(lesson.slug)}>{lesson.title}</a></h3>
+      <p>{lesson.description}</p>
+      <div class="archive-bottom"><div>{lesson.tools.map(tool => <span>{tool}</span>)}</div><a class="button secondary" href={lessonUrl(lesson.slug)}>Acessar aula e materiais</a></div>
+    </article>)}
+  </div>
+</section>

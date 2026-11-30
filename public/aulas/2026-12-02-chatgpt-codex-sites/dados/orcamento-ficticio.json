@@ -1,0 +1,58 @@
+{
+  "rotulo": "Orçamento do Workshop",
+  "moeda": "BRL",
+  "unidade": "centavos",
+  "orcamentoInicial": 100000,
+  "categorias": [
+    "Espaço",
+    "Material",
+    "Divulgação"
+  ],
+  "sequencia": [
+    {
+      "categoria": "Espaço",
+      "valor": 60000,
+      "aceita": true,
+      "saldoEsperado": 40000
+    },
+    {
+      "categoria": "Material",
+      "valor": 30000,
+      "aceita": true,
+      "saldoEsperado": 10000
+    },
+    {
+      "categoria": "Divulgação",
+      "valor": 15000,
+      "aceita": false,
+      "saldoEsperado": 10000,
+      "estadoPermaneceIgual": true
+    },
+    {
+      "categoria": "Divulgação",
+      "valor": 10000,
+      "aceita": true,
+      "saldoEsperado": 0
+    }
+  ],
+  "casosSeparados": [
+    {
+      "entrada": "0,01",
+      "saldoAntes": 100000,
+      "aceita": true,
+      "saldoEsperado": 99999
+    },
+    {
+      "entradas": [
+        "",
+        "0",
+        "-1",
+        "0,001",
+        "abc"
+      ],
+      "aceita": false,
+      "estadoPermaneceIgual": true
+    }
+  ],
+  "observacao": "Dados fictícios. As categorias representam alocação, não valores pagos."
+}

@@ -1,0 +1,11 @@
+Crie uma página em prévia chamada “Ata Revisável”, inspirada na etapa de revisão do Granola. É um protótipo para a live da A Fonte, em português do Brasil. Não publique nem gere link público.
+
+Objetivo: receber manualmente de quem está apresentando uma ata já estruturada no ChatGPT. Não transcreva áudio nem faça chamadas de IA dentro da página.
+
+Construa uma única tela responsiva e legível ao compartilhar. Mostre um campo para colar o trecho original como referência, um resumo editável, uma lista editável de decisões e uma lista editável de tarefas com descrição, responsável e prazo. Deixe adicionar ou remover linhas de decisão e tarefa. Quando responsável ou prazo estiver vazio, mostre “A confirmar”; jamais preencha com uma suposição. Deixe um campo opcional para questões em aberto.
+
+Gere na própria tela uma saída Markdown que reflita as edições, com títulos Resumo, Decisões, Tarefas e Questões em aberto. Use um botão “Copiar ata”. Se a prévia não permitir acesso à área de transferência, mantenha o Markdown visível e selecionável. O trecho original fica na área de conferência e não precisa sair na ata.
+
+Deixe os campos prontos para preencher na demo; não invente conteúdo. Não grave, não use microfone, calendário, login, API externa ou banco de dados, e não adicione envio ou compartilhamento. Mantenha os dados somente durante a sessão da página; não prometa persistência.
+
+Critério de aceite: eu consigo colar a referência, inserir a ata, revisar uma decisão e editar uma tarefa. Uma tarefa sem responsável deve aparecer como “A confirmar” tanto na tela como na saída Markdown. A ata copiada deve refletir a edição. Pare na prévia e indique o que foi possível conferir e o que ainda precisa de teste manual.

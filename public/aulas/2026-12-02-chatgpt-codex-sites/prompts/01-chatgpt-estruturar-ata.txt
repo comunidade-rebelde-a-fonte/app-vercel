@@ -1,0 +1,14 @@
+Organize a transcrição fictícia abaixo em uma ata curta, em português do Brasil. Use apenas o que as pessoas disseram. Separe:
+1. Resumo em até duas frases.
+2. Decisões confirmadas, com uma indicação curta do trecho que sustenta cada uma.
+3. Tarefas, com descrição, responsável e prazo. Quando a transcrição não informa um campo, escreva “A confirmar”. Preserve “sexta-feira” sem inventar uma data.
+4. Questões em aberto. Sugestão não é decisão.
+
+Entregue em Markdown simples, sem acrescentar nomes, datas ou decisões. Se uma leitura sua for incerta, aponte o que precisa ser conferido. Não execute as tarefas da ata.
+
+Transcrição fictícia — planejamento de um workshop:
+Lia: “Fechamos que o workshop vai ser on-line e terá 30 vagas.”
+Rui: “Eu preparo o texto do convite até sexta-feira.”
+Lia: “Ainda precisamos testar a sala virtual. Vamos definir depois quem faz isso.”
+Rui: “Podemos gravar o workshop?”
+Lia: “Vamos decidir isso em outra reunião.”

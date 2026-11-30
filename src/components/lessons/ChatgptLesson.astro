@@ -1,0 +1,113 @@
+---
+import '../../styles/global.css';
+import '../../styles/weekly.css';
+import Icon from '../Icon.astro';
+import PromptResource from '../PromptResource.astro';
+import CopyFeedback from '../CopyFeedback.astro';
+import LessonArchive from '../LessonArchive.astro';
+import promptFiles from '../../data/2026-12-02-prompts.json';
+import materials from '../../data/2026-12-02-materials.json';
+import { lessons } from '../../data/lessons';
+import { asset, lessonUrl } from '../../lib/paths';
+const lesson = lessons.find(lesson => lesson.slug === '2026-12-02-chatgpt-codex-sites')!;
+const material = (path: string) => asset(`/aulas/${lesson.slug}/${path}`);
+const prompt = (index: number) => promptFiles[index];
+const faqs = [
+  ['Preciso saber programar?', 'Não. Você pode acompanhar as duas construções e entender por que escolhemos cada ferramenta e como checamos o resultado.'],
+  ['Preciso ter as três ferramentas?', 'Para assistir, basta abrir a transmissão. Para reproduzir as práticas, a disponibilidade e os limites de Sites e Codex dependem do plano, do ambiente e das permissões da sua conta.'],
+  ['A página de ata grava a reunião?', 'Não. Partimos de uma transcrição fornecida e revisamos a ata. Não há microfone, gravação nem chamadas de IA dentro do protótipo.'],
+  ['O orçamento é integrado a banco ou serve como contabilidade?', 'Não. É um exercício com valores fictícios para verificar uma regra de alocação. Não usa conta bancária, extrato ou dados de clientes.'],
+  ['Onde encontro o material?', 'Os três prompts, a transcrição fictícia, o gabarito e os dados de teste estão nesta página. Os links de replay, slides e protótipos serão adicionados quando esses materiais estiverem disponíveis e conferidos.'],
+];
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>Quarta Rebelde · ChatGPT, Codex e ChatGPT Sites | A Fonte</title>
+    <meta name="description" content="Aula gratuita em 02/12/2026, das 9h às 11h. Do chat a uma ata revisável e um orçamento por categorias, com prompts e dados fictícios para praticar." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Do chat a duas ferramentas que você consegue testar | Quarta Rebelde" />
+    <meta property="og:description" content="ChatGPT, Codex e ChatGPT Sites na prática. Aula gratuita em 02/12, 9h–11h, com a Equipe A Fonte." />
+    <meta property="og:image" content={new URL(asset('/images/logo-afonte-gold.jpg'), Astro.site || Astro.url).href} />
+    <link rel="canonical" href={new URL(lessonUrl(lesson.slug), Astro.site || Astro.url).href} />
+    <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={asset('/fonts/oswald-700.ttf')} as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href={asset('/fonts/inter-500.woff2')} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="weekly">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="edition-strip"><div class="wrap"><span>QUARTAS DA ALIANÇA REBELDE</span><a href="#aulas-anteriores"><Icon name="layers" /> Aulas anteriores</a></div></div>
+    <header class="header wrap weekly-header">
+      <a class="brand" href={asset('/')} aria-label="A Fonte, página inicial"><img src={asset('/images/logo-afonte-gold.jpg')} alt="Logo A Fonte" width="54" height="54" /><span>A FONTE<span class="brand-caption">PESSOAS + IA + RESULTADOS</span></span></a>
+      <nav aria-label="Navegação principal"><a href="#aula">A aula</a><a href="#materiais">Materiais</a><a href="#faq">Dúvidas</a><a class="nav-offer" href={lesson.live} target="_blank" rel="noopener noreferrer"><Icon name="play" /> Assistir à aula</a></nav>
+    </header>
+    <main id="conteudo">
+      <section class="weekly-hero wrap">
+        <div class="weekly-hero-meta"><p class="eyebrow"><span class="short-line"></span> QUARTA REBELDE</p><span>EDIÇÃO · 02 DE DEZEMBRO</span></div>
+        <div class="weekly-hero-grid">
+          <div class="weekly-hero-copy">
+            <p class="weekly-event"><Icon name="calendar" /><time datetime="2026-12-02T09:00:00-03:00">02/12/2026 · 9h às 11h</time><span>Brasília</span></p>
+            <h1>DO CHAT A DUAS<br /><span>FERRAMENTAS</span><br />QUE VOCÊ<br /><span>CONSEGUE TESTAR.</span></h1>
+            <p class="weekly-subtitle">ChatGPT, Codex e ChatGPT Sites na prática.</p>
+            <p class="weekly-intro">Transforme uma conversa em uma ata revisável. Depois, crie um orçamento por categorias e confira se ele respeita o limite.</p>
+            <p class="weekly-intro secondary-intro">Da ideia à primeira versão — e ao teste do que ela faz de verdade.</p>
+            <div class="weekly-actions"><a class="button primary" href={lesson.live} target="_blank" rel="noopener noreferrer"><Icon name="play" /> Assistir à aula no YouTube</a><a class="button secondary" href="#materiais"><Icon name="folder" /> Abrir materiais</a></div>
+            <p class="weekly-signature"><Icon name="check" /> Ao vivo e gratuito <span>·</span> Equipe A FONTE</p>
+          </div>
+          <div class="test-board" aria-label="Exemplos fictícios dos critérios que serão testados na aula">
+            <div class="board-top"><span>DUAS PRÁTICAS. UM CRITÉRIO.</span><Icon name="spark" /></div>
+            <div class="board-statement">NÃO BASTA<br />PARECER PRONTO.<br /><span>PRECISA FUNCIONAR.</span></div>
+            <div class="board-example meeting-example"><div class="example-label"><Icon name="file" /> NA ATA REVISÁVEL</div><p>Testar a sala virtual</p><div class="example-row"><span>Responsável</span><strong>A confirmar</strong></div><div class="example-caption">A fonte não disse? A ata não inventa.</div></div>
+            <div class="board-example budget-example"><div class="example-label"><Icon name="code" /> NO ORÇAMENTO</div><div class="budget-values"><div><span>R$ 1.000</span><small>inicial</small></div><span class="math-symbol">−</span><div><span>R$ 900</span><small>distribuídos</small></div><span class="math-symbol">=</span><div><strong>R$ 100</strong><small>de saldo</small></div></div><div class="budget-limit"><Icon name="shield" /><span>Tentar mais R$ 150? <strong>Bloquear.</strong></span></div></div>
+            <div class="board-bottom">EXEMPLOS FICTÍCIOS · RESULTADOS ESPERADOS</div>
+          </div>
+        </div>
+      </section>
+      <div class="weekly-principle"><div class="wrap"><span>ORGANIZAR A FONTE</span><Icon name="spark" /><span>CONSTRUIR UM RECORTE</span><Icon name="spark" /><span>CONFERIR PELO TESTE</span></div></div>
+
+      <section class="section wrap" id="aula" aria-labelledby="class-heading">
+        <div class="section-heading"><div><p class="eyebrow">ESCOLHA PELA ENTREGA</p><h2 id="class-heading">COMECE PELO QUE<br /><span>VOCÊ QUER FAZER.</span></h2></div><p>Três ferramentas, papéis diferentes.<br /> Na aula, cada escolha tem um motivo<br /> e cada entrega tem um teste.</p></div>
+        <div class="weekly-tool-grid">
+          <article><div class="tool-card-top"><Icon name="chat" /><span>ChatGPT</span></div><h3>Organize<br />a informação.</h3><p>Pegue uma transcrição e separe resumo, decisões e tarefas. Antes de usar a ata, volte à fonte e confira o que foi realmente decidido.</p><div class="tool-outcome">ENTREGA <strong>Ata estruturada</strong></div></article>
+          <article><div class="tool-card-top"><Icon name="slides" /><span>ChatGPT Sites</span></div><h3>Coloque numa<br />página revisável.</h3><p>Monte uma prévia que permita editar, conferir e copiar a ata. A demonstração para na prévia do protótipo.</p><div class="tool-outcome">ENTREGA <strong>Revisão em uma página</strong></div></article>
+          <article><div class="tool-card-top"><Icon name="code" /><span>Codex</span></div><h3>Construa<br />e teste a regra.</h3><p>Crie um app local de orçamento e teste o que acontece quando alguém tenta distribuir mais dinheiro do que tem.</p><div class="tool-outcome">ENTREGA <strong>Regra testável no código</strong></div></article>
+        </div>
+        <p class="lesson-context">Os exemplos foram adaptados do <a href="https://canivibecodeit.com/" target="_blank" rel="noopener noreferrer">CanIVibeCodeIt</a>. A meta é construir um recorte pequeno que você consegue explicar e testar, sem reproduzir os produtos completos.</p>
+      </section>
+
+      <section class="weekly-materials" id="materiais" aria-labelledby="materials-heading"><div class="wrap section">
+        <div class="section-heading"><div><p class="eyebrow">BIBLIOTECA DA EDIÇÃO · 02/12</p><h2 id="materials-heading">ABRA. COPIE.<br /><span>CONSTRUA COM CRITÉRIO.</span></h2></div><p>Encontre o que usar em cada etapa.<br /> Prompts completos e exemplos fictícios<br /> para acompanhar no seu ritmo.</p></div>
+        <div class="weekly-download-bar"><span><Icon name="folder" /> 2 práticas · 3 prompts · dados de exemplo</span><a href={material('prompts-da-aula.txt')} download><Icon name="download" /> Baixar os três prompts</a></div>
+        <article class="practice-card" aria-labelledby="meeting-heading">
+          <header class="practice-header"><div class="practice-symbol"><Icon name="file" /></div><div><p class="eyebrow">CHATGPT + CHATGPT SITES</p><h3 id="meeting-heading">Ata revisável</h3><p>De uma reunião a um plano claro.</p></div><a class="reference-link" href="https://canivibecodeit.com/granola" target="_blank" rel="noopener noreferrer">Referência: Granola</a></header>
+          <p class="practice-description">Vamos usar uma conversa fictícia de planejamento de um workshop. O ChatGPT organiza as informações. No Sites, a gente monta uma página para conferir e ajustar a ata antes de copiá-la.</p>
+          <div class="practice-test"><Icon name="check" /><p><strong>O teste:</strong> alguém ficou responsável por testar a sala? Se a conversa não diz, a ata deve mostrar <strong>“A confirmar”</strong>. A ideia de gravar o workshop fica em aberto — não foi aprovada.</p></div>
+          <div class="source-box"><div class="source-box-heading"><div><span class="tool-tag">COMECE PELA FONTE</span><h4>Transcrição fictícia do workshop</h4></div><a class="resource-download" href={material('dados/transcricao-ficticia.md')} download><Icon name="download" /> Baixar .md</a></div><details class="source-details"><summary>Ler a transcrição <Icon name="plus" /></summary><pre tabindex="0" class="source-preview">{materials.transcript}</pre></details></div>
+          <div class="practice-prompts">
+            <PromptResource id="prompt-chatgpt" title="Estruturar a ata" tool="NO CHATGPT" text={prompt(0).text} download={material(`prompts/${prompt(0).file}`)} />
+            <PromptResource id="prompt-sites" title="Criar a página revisável" tool="NO CHATGPT SITES" text={prompt(1).text} download={material(`prompts/${prompt(1).file}`)} />
+          </div>
+          <details class="source-details answer-key"><summary><span><Icon name="shield" /> Gabarito para conferência <small>Exemplo preparado, não uma execução.</small></span><Icon name="plus" /></summary><pre tabindex="0" class="source-preview">{materials.answer}</pre><a class="resource-download" href={material('dados/ata-esperada.md')} download><Icon name="download" /> Baixar gabarito .md</a></details>
+        </article>
+
+        <article class="practice-card" aria-labelledby="budget-heading">
+          <header class="practice-header"><div class="practice-symbol"><Icon name="code" /></div><div><p class="eyebrow">CODEX</p><h3 id="budget-heading">Orçamento do Workshop</h3><p>Distribua sem passar do limite.</p></div><a class="reference-link" href="https://canivibecodeit.com/ynab" target="_blank" rel="noopener noreferrer">Referência: YNAB</a></header>
+          <p class="practice-description">Vamos começar com R$ 1.000 fictícios e distribuir o valor entre Espaço, Material e Divulgação. O Codex ajuda a construir e testar a regra, sem conectar banco ou usar extrato.</p>
+          <div class="practice-test"><Icon name="check" /><p><strong>O teste:</strong> R$ 600 para Espaço e R$ 300 para Material deixam <strong>R$ 100</strong>. Uma tentativa de alocar mais <strong>R$ 150 deve ser bloqueada</strong>, sem mudar nenhum valor.</p></div>
+          <div class="budget-resources"><PromptResource id="prompt-codex" title="Construir o orçamento local" tool="NO CODEX" text={prompt(2).text} download={material(`prompts/${prompt(2).file}`)} /><div class="budget-data"><span class="tool-tag">DADOS DE TESTE</span><h4>O que o resultado precisa respeitar.</h4><ul><li>R$ 600 + R$ 300: saldo de R$ 100.</li><li>Tentar R$ 150: bloquear sem alterar.</li><li>Alocar R$ 100 exatos: aceitar e zerar.</li><li>R$ 0,01: tratar o centavo corretamente.</li></ul><p>Valores em centavos inteiros. Categorias são alocações, não despesas pagas.</p><a class="resource-download" href={material('dados/orcamento-ficticio.json')} download><Icon name="download" /> Baixar dados .json</a><details class="source-details"><summary>Ver os dados de teste <Icon name="plus" /></summary><pre tabindex="0" class="source-preview">{materials.budget}</pre></details></div></div>
+        </article>
+        <div class="weekly-material-note"><Icon name="shield" /><p><strong>Aqui estão os materiais, não os apps prontos.</strong> Use os prompts na ferramenta indicada, revise a fonte e confira os resultados. Os exemplos são fictícios e os protótipos não substituem as ferramentas originais.</p></div>
+      </div></section>
+
+      <section class="faq-section wrap section" id="faq" aria-labelledby="faq-heading"><div><p class="eyebrow">PARA ACOMPANHAR A AULA</p><h2 id="faq-heading">O QUE VOCÊ<br /><span>PRECISA SABER.</span></h2></div><div class="faq-list">{faqs.map(([question, answer]) => <details><summary>{question}<Icon name="plus" /></summary><p>{answer}</p></details>)}</div></section>
+      <LessonArchive activeSlug={lesson.slug} />
+      <section class="weekly-closing wrap"><div><p class="eyebrow">QUARTA-FEIRA · 02/12 · 9H ÀS 11H</p><h2>TRAGA A CURIOSIDADE.<br /><span>LEVE UM CRITÉRIO.</span></h2></div><a class="button primary" href={lesson.live} target="_blank" rel="noopener noreferrer"><Icon name="play" /> Abrir a aula no YouTube</a></section>
+    </main>
+    <footer class="weekly-footer wrap"><div class="brand"><img src={asset('/images/logo-afonte-gold.jpg')} alt="Logo A Fonte" width="48" height="48" /><span>A FONTE<span class="brand-caption">QUARTAS DA ALIANÇA REBELDE</span></span></div><div><p>Tecnologia aplicada, aprendizado compartilhado e critério para colocar a IA em ação.</p><small>Conteúdo educacional independente, sem vínculo de patrocínio com as marcas citadas. © 2026 A Fonte.</small></div></footer>
+    <CopyFeedback />
+  </body>
+</html>

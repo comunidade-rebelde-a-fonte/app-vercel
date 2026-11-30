@@ -1,0 +1,13 @@
+---
+import ChatgptLesson from './lessons/ChatgptLesson.astro';
+import ClaudeLesson from './lessons/ClaudeLesson.astro';
+import type { Lesson } from '../data/lessons';
+interface Props { lesson: Lesson; }
+const { lesson } = Astro.props;
+const renderers = {
+  '2026-12-02-chatgpt-codex-sites': ChatgptLesson,
+  '2026-11-25-claude-e-claude-code': ClaudeLesson,
+};
+const Page = renderers[lesson.slug];
+---
+<Page />

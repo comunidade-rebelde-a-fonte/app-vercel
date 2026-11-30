@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+interface Props { id: string; title: string; tool: string; text: string; download: string; }
+const { id, title, tool, text, download } = Astro.props;
+---
+<section class="prompt-resource" aria-labelledby={`${id}-heading`}>
+  <div class="resource-heading"><span class="tool-tag">{tool}</span><h4 id={`${id}-heading`}>{title}</h4></div>
+  <div class="resource-controls">
+    <button class="button primary" data-copy={id}><Icon name="copy" /><span data-copy-label>Copiar prompt</span></button>
+    <a class="resource-download" href={download} download><Icon name="download" /> Baixar .txt</a>
+  </div>
+  <details class="prompt-details"><summary>Ler prompt completo <Icon name="plus" /></summary><div class="prompt-body"><pre id={id} tabindex="0" aria-label={`Prompt: ${title}`}>{text}</pre></div></details>
+</section>

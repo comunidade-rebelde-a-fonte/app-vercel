@@ -1,5 +1,7 @@
 ---
 import { currentLesson } from '../data/lessons';
 import { asset } from '../lib/paths';
+interface Props { date?: string; }
+const { date = '25/11/2026' } = Astro.props;
 ---
-<div class="archive-notice"><span>ACERVO QUARTA REBELDE · AULA DE 25/11/2026</span><a href={asset('/')}>Ver a aula atual: {currentLesson.title}</a></div>
+<div class="archive-notice"><span>ACERVO QUARTA REBELDE · AULA DE {date}</span><a href={asset('/')}>Ver a aula atual: {currentLesson.title}</a></div>

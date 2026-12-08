@@ -1,0 +1,85 @@
+---
+import '../../styles/global.css';
+import '../../styles/weekly.css';
+import '../../styles/bots.css';
+import Icon from '../Icon.astro';
+import LessonArchive from '../LessonArchive.astro';
+import ArchiveNotice from '../ArchiveNotice.astro';
+import { lessons, currentLesson } from '../../data/lessons';
+import { asset, lessonUrl } from '../../lib/paths';
+const lesson = lessons.find(lesson => lesson.slug === '2026-12-09-usando-bots-no-escritorio')!;
+const material = (path: string) => asset(`/aulas/${lesson.slug}/${path}`);
+const scenarios = [
+  { name: 'Muse', image: 'muse', title: 'A agenda implodiu.', text: 'Duas reuniões no mesmo horário e uma entrega à tarde. Na encenação, o bot pode sugerir uma ordem. Quem define o que não pode mudar?', question: 'Propor ou remarcar por conta própria?' },
+  { name: 'Grok Bot', image: 'grok', title: 'Quem decidiu isso?', text: 'Cada pessoa saiu da reunião com uma versão. Vamos conversar sobre separar o que foi decidido daquilo que ainda precisa de um responsável.', question: 'O que ficou combinado de verdade?' },
+  { name: 'Dots', image: 'dots', title: 'O que mudou desde ontem?', text: 'O planejamento de um evento continua. Em vez de ouvir tudo de novo, a pessoa precisa saber o que mudou e qual decisão ainda falta.', question: 'O que precisa voltar para você decidir?' },
+];
+const faqs = [
+  ['Preciso saber programar?', 'Não. A aula parte de situações familiares do escritório, com conversa e participação no chat. Você pode acompanhar sem configurar ferramentas.'],
+  ['Vamos construir ou instalar bots nesta aula?', 'Esta edição é uma conversa sobre o tema, apoiada pela apresentação A cadeira vazia. As cenas com Muse, Grok Bot e Dots são encenações hipotéticas, sem mostrar interfaces ou prometer funções específicas dos produtos.'],
+  ['Haverá prompts para copiar?', 'Nesta semana não há pacote de prompts. O material disponível é a apresentação HTML de 11 slides, que você pode abrir no navegador ou baixar com os arquivos necessários para consultar offline.'],
+  ['Como abro a apresentação?', 'Use o botão Abrir apresentação. Navegue com as setas ou a barra de espaço. O abre o índice, F alterna tela cheia e A liga ou desliga as entradas. No celular, o modo Leitura adapta o enquadramento.'],
+  ['Como encontro as aulas anteriores?', 'A seção Aulas anteriores reúne as edições de 02/12 e 25/11, cada uma com seu próprio material. Os endereços das aulas permanecem acessíveis.'],
+];
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#141414" />
+    <title>Usando bots no escritório · Quarta Rebelde 09/12 | A Fonte</title>
+    <meta name="description" content="Muse, Grok Bot e Dots: uma conversa sobre o que delegar, onde o bot deve parar e o que você precisa revisar. Aula gratuita em 09/12/2026, das 9h às 11h, com apresentação HTML." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Usando bots no escritório · Quarta Rebelde 09/12" />
+    <meta property="og:description" content="Antes de escolher o bot, escolha a missão. Muse, Grok Bot e Dots com a Equipe A Fonte. 09/12 · 9h às 11h · Gratuito." />
+    <meta property="og:image" content={new URL(material('capa.webp'), Astro.site || Astro.url).href} />
+    <link rel="canonical" href={new URL(lessonUrl(lesson.slug), Astro.site || Astro.url).href} />
+    <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={asset('/fonts/oswald-700.ttf')} as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href={asset('/fonts/inter-500.woff2')} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="weekly bots-edition">
+    {lesson.slug !== currentLesson.slug && <ArchiveNotice date={lesson.date} />}
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="edition-strip"><div class="wrap"><span>QUARTAS DA ALIANÇA REBELDE</span><a href="#aulas-anteriores"><Icon name="layers" /> Aulas anteriores</a></div></div>
+    <header class="header wrap weekly-header">
+      <a class="brand" href={asset('/')} aria-label="A Fonte, página inicial"><img src={asset('/images/logo-afonte-gold.jpg')} alt="Logo A Fonte" width="54" height="54" /><span>A FONTE<span class="brand-caption">PESSOAS + IA + RESULTADOS</span></span></a>
+      <nav aria-label="Navegação principal"><a href="#aula">A aula</a><a href="#apresentacao">Apresentação</a><a href="#faq">Dúvidas</a><a class="nav-offer" href={lesson.live} target="_blank" rel="noopener noreferrer"><Icon name="play" /> Assistir à live</a></nav>
+    </header>
+    <main id="conteudo">
+      <section class="weekly-hero wrap">
+        <div class="weekly-hero-meta"><p class="eyebrow"><span class="short-line"></span> QUARTA REBELDE</p><span>EDIÇÃO · 09 DE DEZEMBRO</span></div>
+        <div class="weekly-hero-grid bots-hero-grid">
+          <div class="weekly-hero-copy">
+            <p class="weekly-event"><Icon name="calendar" /><time datetime="2026-12-09T09:00:00-03:00">09/12/2026 · 9h às 11h</time><span>Brasília</span></p>
+            <h1>USANDO BOTS<br /><span>NO ESCRITÓRIO.</span></h1>
+            <p class="weekly-subtitle">Muse, Grok Bot e Dots. A decisão continua com você.</p>
+            <p class="weekly-intro">Tem uma cadeira nova no escritório. Quem senta nela é um bot. Qual missão você daria primeiro?</p>
+            <p class="weekly-intro secondary-intro">Nesta Quarta Rebelde, vamos conversar sobre o que vale delegar, quais limites definir e quando alguém precisa revisar antes de agir.</p>
+            <div class="weekly-actions"><a class="button primary" href={lesson.live} target="_blank" rel="noopener noreferrer"><Icon name="play" /> Assistir à live no YouTube</a><a class="button secondary" href="#apresentacao"><Icon name="slides" /> Ver apresentação</a></div>
+            <p class="weekly-signature"><Icon name="check" /> Ao vivo e gratuito <span>·</span> Equipe A FONTE</p>
+          </div>
+          <figure class="chair-stage"><div class="chair-label"><span>A CADEIRA VAZIA</span><Icon name="spark" /></div><img src={material('cadeira.webp')} width="720" height="720" alt="Ilustração de uma cadeira vazia em miniatura, grafite e dourada, sob um foco de luz quente" fetchpriority="high" /><figcaption><span>ANTES DE ESCOLHER O BOT,</span><strong>ESCOLHA A MISSÃO.</strong></figcaption></figure>
+        </div>
+      </section>
+      <div class="weekly-principle"><div class="wrap"><span>A MISSÃO</span><Icon name="spark" /><span>O LIMITE</span><Icon name="spark" /><span>A DEVOLUTIVA</span></div></div>
+      <section class="wrap section" id="aula" aria-labelledby="class-heading">
+        <div class="section-heading"><div><p class="eyebrow">UMA CONVERSA SOBRE DELEGAR</p><h2 id="class-heading">TRÊS PERSONAGENS.<br /><span>DECISÕES BEM HUMANAS.</span></h2></div><p>Partimos de situações do escritório.<br /> O que o bot pode preparar?<br /> E onde ele precisa esperar por você?</p></div>
+        <div class="weekly-tool-grid bots-scenarios">{scenarios.map(scenario => <article><img class="scenario-art" src={material(`${scenario.image}.webp`)} width="600" height="450" alt={`Ilustração do personagem ${scenario.name} em um escritório de maquete`} loading="lazy" /><div class="scenario-copy"><div class="tool-card-top"><span>{scenario.name}</span></div><h3>{scenario.title}</h3><p>{scenario.text}</p><div class="scenario-question"><Icon name="chat" /><span>{scenario.question}</span></div></div></article>)}</div>
+        <p class="lesson-context">Os personagens conduzem situações hipotéticas da aula. As cenas não são demonstrações de software nem uma divisão exclusiva das capacidades de cada ferramenta.</p>
+      </section>
+      <section class="delegation-section"><div class="wrap section"><div class="section-heading"><div><p class="eyebrow">VOCÊ PARTICIPA PELO CHAT</p><h2>VOCÊ<br /><span>DELEGARIA?</span></h2></div><p>Não existe um voto automático.<br /> O importante é explicar o critério<br /> e reconhecer quem fica com a decisão.</p></div><div class="vote-grid"><article><span>A</span><h3>Delego.</h3><p>O que precisa estar claro para você confiar essa missão ao bot?</p></article><article><span>B</span><h3>Ele prepara.<br />Eu reviso.</h3><p>Em que ponto a entrega precisa parar e voltar para a equipe?</p></article><article><span>C</span><h3>Faço eu mesmo.</h3><p>Qual limite faz essa tarefa continuar com uma pessoa?</p></article></div><div class="mission-formula"><Icon name="shield" /><p><strong>O que faz. Onde para. O que volta para mim.</strong><br /> Três perguntas para transformar “cuida disso pra mim” em uma missão compreensível.</p></div></div></section>
+      <section class="wrap section" id="apresentacao" aria-labelledby="presentation-heading"><div class="section-heading"><div><p class="eyebrow">MATERIAL DA EDIÇÃO · 09/12</p><h2 id="presentation-heading">A CADEIRA VAZIA.<br /><span>A CONVERSA CONTINUA.</span></h2></div><p>11 slides para acompanhar a aula<br /> e revisitar as situações depois.<br /> No navegador ou offline.</p></div><article class="presentation-card"><div class="presentation-cover"><img src={material('cadeira.webp')} width="500" height="500" alt="Cadeira vazia, ilustração de abertura da apresentação" loading="lazy" /><span>APRESENTAÇÃO HTML · 11 SLIDES</span></div><div class="presentation-copy"><h3>Antes de escolher o bot,<br />escolha a missão.</h3><p>Da primeira pergunta à conversa livre: personagens, votação A/B/C e o jogo da missão, do limite e da devolutiva.</p><div class="weekly-actions"><a class="button primary" href={material('apresentacao/index.html')} target="_blank" rel="noopener noreferrer"><Icon name="slides" /> Abrir apresentação</a><a class="button secondary" href={material('apresentacao.zip')} download><Icon name="download" /> Baixar para usar offline</a></div><p class="presentation-help">Use as setas ou espaço para avançar. <kbd>O</kbd> abre o índice; <kbd>F</kbd> alterna tela cheia. No celular, use o modo Leitura. Para abrir offline, extraia o ZIP e mantenha a pasta <code>assets</code> junto do <code>index.html</code>.</p><div class="no-prompts-note">Nesta semana, o material é a apresentação. Não há pacote de prompts nem instalação de bots para acompanhar a live.</div></div></article></section>
+      <section class="community-pitch" id="comunidade" aria-labelledby="community-heading"><div class="wrap section community-pitch-grid">
+        <div class="community-pitch-copy"><p class="eyebrow">SEU APRENDIZADO NÃO PRECISA PARAR NA QUARTA</p><h2 id="community-heading">A LIVE ABRE<br />POSSIBILIDADES.<br /><span>A COMUNIDADE<br />É O PRÓXIMO PASSO.</span></h2><p>Uma boa conversa pode mudar a forma como você enxerga o trabalho. Para transformar esse olhar em prática, tenha um lugar para aprender com continuidade, consultar conteúdos e trocar com quem também está colocando IA em ação.</p><p>Na Comunidade A Fonte, o aprendizado continua em uma plataforma própria, com conteúdos atualizados e pessoas que compartilham o caminho.</p></div>
+        <div class="community-pitch-card"><span class="tool-tag">COMUNIDADE A FONTE</span><h3>Saia da aula com uma ideia.<br />Continue com repertório.</h3><ul><li><Icon name="layers" /><div><strong>Conteúdos organizados</strong><span>Uma plataforma exclusiva para consultar e avançar no seu ritmo.</span></div></li><li><Icon name="play" /><div><strong>Aprendizado que continua</strong><span>Novos conteúdos para acompanhar a evolução da IA.</span></div></li><li><Icon name="users" /><div><strong>Troca entre membros</strong><span>Compartilhe dúvidas e experiências com quem também está aplicando.</span></div></li></ul><a class="button primary" href="https://comunidade.ceath.io/comprar/417ca6e7-a8fb-4471-ba31-afd9dc07c086" target="_blank" rel="noopener noreferrer">Quero entrar na Comunidade A Fonte</a><a class="community-details-link" href="https://comunidade.ceath.io/o/comunidade-a-fonte" target="_blank" rel="noopener noreferrer">Ver detalhes da comunidade</a><p class="community-pitch-note">Conheça a experiência de membros e consulte as condições de entrada no carrinho oficial. A participação nesta live continua gratuita.</p></div>
+      </div></section>
+      <section class="faq-section wrap section" id="faq"><div><p class="eyebrow">PARA ACOMPANHAR A CONVERSA</p><h2>O QUE VOCÊ<br /><span>PRECISA SABER.</span></h2></div><div class="faq-list">{faqs.map(([question,answer]) => <details><summary>{question}<Icon name="plus" /></summary><p>{answer}</p></details>)}</div></section>
+      <LessonArchive activeSlug={lesson.slug} />
+      <section class="weekly-closing wrap"><div><p class="eyebrow">09/12 · QUARTA-FEIRA · 9H ÀS 11H</p><h2>QUAL MISSÃO VOCÊ<br /><span>DARIA A UM BOT?</span></h2></div><a class="button primary" href={lesson.live} target="_blank" rel="noopener noreferrer"><Icon name="play" /> Abrir a live no YouTube</a></section>
+    </main>
+    <footer class="weekly-footer wrap"><div class="brand"><img src={asset('/images/logo-afonte-gold.jpg')} alt="Logo A Fonte" width="48" height="48" /><span>A FONTE<span class="brand-caption">QUARTAS DA ALIANÇA REBELDE</span></span></div><div><p>Tecnologia aplicada, aprendizado compartilhado e critério para colocar a IA em ação.</p><small>Conteúdo educacional independente, sem patrocínio das marcas citadas. Personagens ilustrativos; situações hipotéticas. © 2026 A Fonte.</small></div></footer>
+  </body>
+</html>

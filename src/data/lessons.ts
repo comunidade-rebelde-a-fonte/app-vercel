@@ -1,5 +1,14 @@
 export const lessons = [
   {
+    slug: '2026-12-09-usando-bots-no-escritorio',
+    title: 'Usando bots no escritório',
+    date: '09/12/2026',
+    isoDate: '2026-12-09',
+    description: 'Muse, Grok Bot e Dots em uma conversa sobre missão, limites e revisão humana. Apresentação: A cadeira vazia.',
+    tools: ['Muse', 'Grok Bot', 'Dots'],
+    live: 'https://www.youtube.com/watch?v=9LoAPyq2rGw',
+  },
+  {
     slug: '2026-12-02-chatgpt-codex-sites',
     title: 'ChatGPT, Codex e ChatGPT Sites na prática',
     date: '02/12/2026',

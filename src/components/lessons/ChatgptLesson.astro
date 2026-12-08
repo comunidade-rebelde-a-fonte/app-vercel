@@ -5,9 +5,10 @@ import Icon from '../Icon.astro';
 import PromptResource from '../PromptResource.astro';
 import CopyFeedback from '../CopyFeedback.astro';
 import LessonArchive from '../LessonArchive.astro';
+import ArchiveNotice from '../ArchiveNotice.astro';
 import promptFiles from '../../data/2026-12-02-prompts.json';
 import materials from '../../data/2026-12-02-materials.json';
-import { lessons } from '../../data/lessons';
+import { lessons, currentLesson } from '../../data/lessons';
 import { asset, lessonUrl } from '../../lib/paths';
 const lesson = lessons.find(lesson => lesson.slug === '2026-12-02-chatgpt-codex-sites')!;
 const material = (path: string) => asset(`/aulas/${lesson.slug}/${path}`);
@@ -39,6 +40,7 @@ const faqs = [
     <link rel="preload" href={asset('/fonts/inter-500.woff2')} as="font" type="font/woff2" crossorigin />
   </head>
   <body class="weekly">
+    {lesson.slug !== currentLesson.slug && <ArchiveNotice date={lesson.date} />}
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <div class="edition-strip"><div class="wrap"><span>QUARTAS DA ALIANÇA REBELDE</span><a href="#aulas-anteriores"><Icon name="layers" /> Aulas anteriores</a></div></div>
     <header class="header wrap weekly-header">

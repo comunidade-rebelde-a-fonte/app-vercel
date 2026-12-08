@@ -1,10 +1,12 @@
 ---
 import ChatgptLesson from './lessons/ChatgptLesson.astro';
 import ClaudeLesson from './lessons/ClaudeLesson.astro';
+import BotsLesson from './lessons/BotsLesson.astro';
 import type { Lesson } from '../data/lessons';
 interface Props { lesson: Lesson; }
 const { lesson } = Astro.props;
 const renderers = {
+  '2026-12-09-usando-bots-no-escritorio': BotsLesson,
   '2026-12-02-chatgpt-codex-sites': ChatgptLesson,
   '2026-11-25-claude-e-claude-code': ClaudeLesson,
 };

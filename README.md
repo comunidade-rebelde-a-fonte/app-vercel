@@ -50,6 +50,8 @@ Endereço de publicação: https://comunidade-rebelde-a-fonte.github.io/app-verc
 
 ## Materiais desta edição
 
-Há três prompts, transcrição fictícia, gabarito e dados de orçamento. Os prompts originais e o TXT conjunto foram preservados integralmente. Não há slides, PDF, replay confirmado nem links de protótipos para a aula de 02/12. A página é uma biblioteca; ela não executa as demonstrações.
+A edição de 09/12 tem live e apresentação HTML de 11 slides, sem pacote de prompts. O HTML, seus oito assets de execução e as duas licenças de fontes ficam em public/aulas/2026-12-09-usando-bots-no-escritorio/apresentacao/. O ZIP reúne somente esses arquivos para consulta offline. Roteiros internos, QA, prompts de imagens e fontes de produção permanecem fora da área pública.
 
-As imagens, fontes e downloads são servidos localmente. Não há backend, captação de dados, analytics, login ou integrações.
+A página tem um convite para a Comunidade A Fonte com link direto para o carrinho oficial do Plano Padrão, sem preço ou promoção sazonal.
+
+As edições anteriores conservam seus materiais nos respectivos endereços. As imagens, fontes e downloads são servidos localmente. Não há backend, captação de dados, analytics, login ou integrações.
